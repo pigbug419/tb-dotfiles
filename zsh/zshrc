@@ -168,6 +168,8 @@ export ANTHROPIC_API_KEY=$(echo -n $(cat $HOME/.local/anthropic 2>/dev/null))
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
 
-eval "$(starship init zsh)"
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
 
 source ~/workspace/python3.14/bin/activate

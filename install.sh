@@ -108,6 +108,23 @@ function install_zsh {
   ln -s ${DOTFILES}/zsh/zshrc ${ZSHRC_PATH}
 }
 
+function install_tmux {
+  echo "Install tmux config..."
+  local tpm_dir="${HOME}/.tmux/plugins/tpm"
+  local config="${HOME}/.tmux.conf"
+
+  if [ ! -d "${tpm_dir}" ]; then
+    mkdir -p "${HOME}/.tmux/plugins"
+    git clone https://github.com/tmux-plugins/tpm "${tpm_dir}"
+  fi
+
+  if [ -d "${config}" ]; then
+    echo "Cannot install tmux config: ${config} is a directory" >&2
+    return 1
+  fi
+  ln -sfn "${DOTFILES}/tmux/tmux.conf" "${config}"
+}
+
 function install_starship {
   echo "Install starship..."
   if [ ! -x "$(command -v starship)" ] ;
@@ -388,6 +405,7 @@ then
   install_linux_packages ca-certificates curl git tar xz-utils unzip zsh ripgrep
   install_conda
   install_zsh
+  install_tmux
   install_nvim
   install_node
   install_ctags
@@ -408,6 +426,9 @@ then
 elif [ "${INSTALL_TARGET}" == "zsh" ] ;
 then
   install_zsh
+elif [ "${INSTALL_TARGET}" == "tmux" ] ;
+then
+  install_tmux
 elif [ "${INSTALL_TARGET}" == "node" ] ;
 then
   install_node

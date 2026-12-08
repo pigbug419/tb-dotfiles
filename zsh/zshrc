@@ -122,6 +122,7 @@ export LANG=en_US.UTF-8
 export SSH_KEY_PATH="~/.ssh/rsa_id"
 
 export PERIFLOW_EDITOR=$HOME/.local/nvim/bin/nvim
+typeset -U path PATH
 export PATH=$HOME/.local/bin:$PATH
 export PATH=$HOME/.local/nvim/bin:$PATH
 export PATH=$HOME/.local/node/bin:$PATH
@@ -170,6 +171,11 @@ export PATH=$HOME/.opencode/bin:$PATH
 
 if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
+  export VIRTUAL_ENV_DISABLE_PROMPT=1
 fi
 
-source ~/workspace/python3.14/bin/activate
+if [[ -n ${VIRTUAL_ENV:-} ]]; then
+  path=("$VIRTUAL_ENV/bin" "${path[@]}")
+elif [[ -r "$HOME/workspace/python3.14/bin/activate" ]]; then
+  source "$HOME/workspace/python3.14/bin/activate"
+fi

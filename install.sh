@@ -134,6 +134,10 @@ function install_starship {
   fi
 
   STARSHIP_CONFIG_PATH="${HOME}/.config/starship.toml"
+  if [ "${1:-}" = "keep-config" ] && [ -e "${STARSHIP_CONFIG_PATH}" ] ;
+  then
+    return 0
+  fi
   mkdir -p "${HOME}/.config"
 
   if [ -L "${STARSHIP_CONFIG_PATH}" ] ;
@@ -212,6 +216,10 @@ function install_nvim {
   fi
 
   ln -s ${DOTFILES}/nvim ${NVIM_CONFIG_PATH}
+
+  echo "Install Neovim plugins and verify the fff backend..."
+  "${HOME}/.local/nvim/bin/nvim" --headless -i NONE -n -u "${NVIM_CONFIG_PATH}/init.lua" \
+    -l "${DOTFILES}/nvim/scripts/install-plugins.lua"
 }
 
 function install_node {
@@ -406,13 +414,13 @@ then
   install_conda
   install_zsh
   install_tmux
-  install_nvim
   install_node
   install_ctags
   install_rust
   install_llvm
   install_fzf
   install_cmake
+  install_nvim
   install_gh
   install_claude
   install_codex
@@ -426,6 +434,7 @@ then
 elif [ "${INSTALL_TARGET}" == "zsh" ] ;
 then
   install_zsh
+  install_starship keep-config
 elif [ "${INSTALL_TARGET}" == "tmux" ] ;
 then
   install_tmux
